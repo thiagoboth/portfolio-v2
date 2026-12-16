@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react'
-import { Moon, Sun, Menu, X } from 'lucide-react'
+import { Moon, Sun, Menu, X, MessageCircle } from 'lucide-react'
 import { useTheme } from '../../hooks/useTheme'
-import { useScrollStore } from '../../store/scrollStore'
 import './Navbar.css'
 
+const WHATSAPP_URL =
+  'https://wa.me/5517996111461?text=Ol%C3%A1%20Thiago!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20site.'
+
 const NAV_LINKS = [
-  { label: 'Início', href: '#hero' },
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Serviços', href: '#servicos' },
   { label: 'Projetos', href: '#projetos' },
+  { label: 'Serviços', href: '#servicos' },
+  { label: 'Processo', href: '#processo' },
   { label: 'Contato', href: '#contato' },
 ]
 
@@ -16,95 +17,111 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-
-  // Reads active section directly from the scroll machine's source of truth
-  const activeSectionId = useScrollStore(s => s.activeSectionId)
-  const sections = useScrollStore(s => s.sections)
+  const [activeId, setActiveId] = useState('')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const handleNav = (href: string) => {
-    setMenuOpen(false)
-    const sectionId = href.slice(1)
-    const targetSection = sections.find(s => s.id === sectionId)
-    const targetScroll = targetSection ? targetSection.top : 0
+  useEffect(() => {
+    const sections = ['projetos', 'servicos', 'processo', 'contato']
+      .map(id => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
 
-    setTimeout(() => {
-      const lenis = (window as unknown as { lenis?: { scrollTo: (y: number, opts: object) => void } }).lenis
-      if (lenis) {
-        lenis.scrollTo(targetScroll, {
-          duration: 0.9,
-          easing: (t: number) => 1 - Math.pow(1 - t, 4),
-        })
-      } else {
-        window.scrollTo({ top: targetScroll, behavior: 'smooth' })
-      }
-    }, 30)
-  }
+    const observer = new IntersectionObserver(
+      entries => {
+        const visible = entries.find(e => e.isIntersecting)
+        if (visible) setActiveId(visible.target.id)
+      },
+      { rootMargin: '-40% 0px -50% 0px' }
+    )
+
+    sections.forEach(sec => observer.observe(sec))
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
-        <a href="#hero" className="navbar__logo" onClick={() => handleNav('#hero')}>
-          <span className="logo-tb">TB</span>
-          <span className="logo-dot">.</span>
+        <a href="#hero" className="navbar__brand" onClick={() => setMenuOpen(false)}>
+          <span className="navbar__mark">TB</span>
+          <span className="navbar__name">Thiago Botelho</span>
         </a>
 
-        <ul className="navbar__links">
+        <nav className="navbar__links" aria-label="Navegação principal">
           {NAV_LINKS.map(link => (
-            <li key={link.href}>
-              <button
-                className={`navbar__link ${activeSectionId === link.href.slice(1) ? 'navbar__link--active' : ''}`}
-                onClick={() => handleNav(link.href)}
-              >
-                {link.label}
-              </button>
-            </li>
+            <a
+              key={link.href}
+              href={link.href}
+              className={`navbar__link ${activeId === link.href.slice(1) ? 'navbar__link--active' : ''}`}
+            >
+              {link.label}
+            </a>
           ))}
-        </ul>
+        </nav>
 
         <div className="navbar__actions">
           <button
+            type="button"
             className="theme-toggle"
             onClick={toggleTheme}
             aria-label="Alternar tema"
             id="theme-toggle-btn"
           >
-            <span className={`theme-toggle__icon ${theme === 'dark' ? 'theme-toggle__icon--visible' : ''}`}>
-              <Sun size={18} />
-            </span>
-            <span className={`theme-toggle__icon ${theme === 'light' ? 'theme-toggle__icon--visible' : ''}`}>
-              <Moon size={18} />
-            </span>
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
           </button>
 
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--primary btn--sm navbar__cta"
+          >
+            <MessageCircle size={15} />
+            WhatsApp
+          </a>
+
           <button
+            type="button"
             className="menu-btn"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Menu"
+            onClick={() => setMenuOpen(prev => !prev)}
+            aria-label="Abrir menu"
+            aria-expanded={menuOpen}
             id="mobile-menu-btn"
           >
-            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <div className={`mobile-menu ${menuOpen ? 'mobile-menu--open' : ''}`}>
-        {NAV_LINKS.map(link => (
-          <button
-            key={link.href}
-            className="mobile-menu__link"
-            onClick={() => handleNav(link.href)}
-          >
-            {link.label}
-          </button>
-        ))}
-      </div>
-    </nav>
+      {menuOpen && (
+        <div className="navbar__mobile">
+          <div className="container navbar__mobile-inner">
+            {NAV_LINKS.map(link => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="navbar__mobile-link"
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn--primary navbar__mobile-cta"
+              onClick={() => setMenuOpen(false)}
+            >
+              <MessageCircle size={16} />
+              Falar no WhatsApp
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
   )
 }
