@@ -1,31 +1,28 @@
 import { useState, useEffect, useRef } from 'react'
-import { MotionValue, useTransform } from 'framer-motion'
+import { useScroll, useTransform } from 'framer-motion'
+import { useScrollStore } from '../store/scrollStore'
 
-export function useSectionScroll(
-  scrollYProgress: MotionValue<number>,
-  plateauRange: [number, number]
-) {
+/**
+ * Translates a section's inner content upward when it overflows the viewport.
+ * Guaranteed to finish scrolling 100% of the overflow BEFORE the section's
+ * transitionStart, so content never fades out before the user can read it all.
+ */
+export function useSectionScroll(sectionId: string) {
   const ref = useRef<HTMLDivElement>(null)
   const [overflow, setOverflow] = useState(0)
+  const { scrollY } = useScroll()
 
   useEffect(() => {
     const updateMeasurements = () => {
       if (ref.current) {
-        // Calculate how much the content extends beyond the viewport
         const maxScroll = Math.max(0, ref.current.scrollHeight - window.innerHeight)
-        
-        // Add a small 60px buffer if there is overflow so we don't hard stop on the very last pixel
-        setOverflow(maxScroll > 0 ? maxScroll + 60 : 0)
+        setOverflow(maxScroll > 0 ? maxScroll + 48 : 0)
       }
     }
 
-    // Initial check
     updateMeasurements()
-    
-    // Check on resize (orientation change, resizing window)
     window.addEventListener('resize', updateMeasurements)
-    
-    // Check if internal content length changes (e.g. fonts loading, dynamic content)
+
     const observer = new ResizeObserver(updateMeasurements)
     if (ref.current) {
       observer.observe(ref.current)
@@ -37,9 +34,17 @@ export function useSectionScroll(
     }
   }, [])
 
-  // The actual Y translation
-  // It maps the progress interval where the section is full opacity to [0, -overflow]
-  const y = useTransform(scrollYProgress, plateauRange, [0, -overflow])
+  const y = useTransform(scrollY, (currentY) => {
+    if (overflow <= 0) return 0
+    const metrics = useScrollStore.getState().sections.find(s => s.id === sectionId)
+    if (!metrics) return 0
+
+    // Reserve the final 100px of the reading zone as a steady pause at the bottom
+    const start = metrics.top + 40
+    const end = Math.max(start + 1, metrics.transitionStart - 100)
+    const progress = Math.max(0, Math.min(1, (currentY - start) / (end - start)))
+    return -overflow * progress
+  })
 
   return { ref, y }
 }

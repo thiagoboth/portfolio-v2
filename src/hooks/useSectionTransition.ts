@@ -22,6 +22,8 @@ export function useSectionTransition(sectionId: string) {
       opacity: isFirst ? 1 : 0,
       y: isFirst ? 0 : 40,
       pointerEvents: (isFirst ? 'auto' : 'none') as 'auto' | 'none',
+      zIndex: isFirst ? 2 : 0,
+      visibility: (isFirst ? 'visible' : 'hidden') as 'visible' | 'hidden',
     }
   }
 
@@ -57,6 +59,8 @@ export function useSectionTransition(sectionId: string) {
   }
 
   const pointerEvents: 'auto' | 'none' = opacity > 0.1 ? 'auto' : 'none'
+  const zIndex = opacity > 0.1 ? 2 : 0
+  const visibility: 'visible' | 'hidden' = opacity > 0.01 ? 'visible' : 'hidden'
 
-  return { opacity, y, pointerEvents }
+  return { opacity, y, pointerEvents, zIndex, visibility }
 }

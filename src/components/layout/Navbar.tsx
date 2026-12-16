@@ -12,8 +12,6 @@ const NAV_LINKS = [
   { label: 'Contato', href: '#contato' },
 ]
 
-const SECTION_IDS = ['hero', 'sobre', 'servicos', 'projetos', 'contato']
-
 export function Navbar() {
   const { theme, toggleTheme } = useTheme()
   const [scrolled, setScrolled] = useState(false)
@@ -32,27 +30,20 @@ export function Navbar() {
   const handleNav = (href: string) => {
     setMenuOpen(false)
     const sectionId = href.slice(1)
-    const idx = SECTION_IDS.indexOf(sectionId)
-
-    // The correct snap target for section[idx] is sections[idx-1].bottom:
-    // that's the pixel where the previous section finishes its transition zone
-    // and the next one becomes fully visible and stable (no crossfade).
-    let targetScroll = 0
-    if (idx > 0 && sections.length > 0) {
-      targetScroll = sections[idx - 1]?.bottom ?? 0
-    }
+    const targetSection = sections.find(s => s.id === sectionId)
+    const targetScroll = targetSection ? targetSection.top : 0
 
     setTimeout(() => {
-      const lenis = (window as any).lenis
+      const lenis = (window as unknown as { lenis?: { scrollTo: (y: number, opts: object) => void } }).lenis
       if (lenis) {
         lenis.scrollTo(targetScroll, {
-          duration: 1.0,
+          duration: 0.9,
           easing: (t: number) => 1 - Math.pow(1 - t, 4),
         })
       } else {
         window.scrollTo({ top: targetScroll, behavior: 'smooth' })
       }
-    }, 50)
+    }, 30)
   }
 
   return (

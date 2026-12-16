@@ -5,36 +5,38 @@
 .servicos__header {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
+  gap: 32px;
   align-items: end;
-  margin-bottom: 64px;
+  margin-bottom: 36px;
 }
 
 .servicos__title {
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
   line-height: 1.1;
 }
 
 .servicos__subtitle {
   color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.7;
-  max-width: 400px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  max-width: 420px;
+  margin: 0;
 }
 
-/* Cards Grid */
+/* Cards Grid — clean 2x2 layout that fits comfortably in one viewport */
 .servicos__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 }
 
 /* Service Card */
 .service-card {
   position: relative;
-  padding: 28px;
+  padding: 24px;
   cursor: default;
   overflow: hidden;
+  height: 100%;
 }
 
 /* Spotlight effect on hover */

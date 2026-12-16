@@ -1,77 +1,74 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence, MotionValue } from 'framer-motion'
-import { ExternalLink, Github, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ExternalLink, MessageCircle, ChevronLeft, ChevronRight } from 'lucide-react'
 import { TypewriterTextTime } from '../animations/TypewriterTextTime'
 import { useSectionScroll } from '../../hooks/useSectionScroll'
 import { useSectionTransition } from '../../hooks/useSectionTransition'
+import { useScrollStore } from '../../store/scrollStore'
 import './Projetos.css'
 
 const PROJECTS = [
   {
-    id: 'ecommerce',
-    title: 'E-Commerce Platform',
-    category: 'Web Application',
-    description: 'Plataforma completa de e-commerce com painel administrativo, gestão de estoque, checkout integrado com gateway de pagamentos e dashboard de analytics em tempo real.',
-    tech: ['Next.js', 'Node.js', 'PostgreSQL', 'Stripe', 'Redis'],
-    year: '2024',
-    color: '#7c6cf0',
-    gradient: 'linear-gradient(135deg, #7c6cf0 0%, #4338ca 100%)',
-    mockupBg: '#1a1535',
+    id: 'sertec-metalworks',
+    title: 'SER TEC Metal Works',
+    category: 'Site Institucional & Catálogo B2B',
+    description: 'Site industrial sob medida para fabricante de arquivos deslizantes com 27 anos de mercado. Inclui simulador interativo de economia de espaço, catálogo técnico de modelos, vídeo demonstrativo, comparativo técnico, FAQ e formulário de orçamento.',
+    tech: ['Astro', 'Tailwind CSS', 'Simulador Interativo', 'SEO Técnico'],
+    year: 'Em produção',
+    color: '#38bdf8',
+    gradient: 'linear-gradient(135deg, #0c1e35 0%, #0284c7 100%)',
+    mockupBg: '#0c1e35',
+    demoUrl: 'https://thiagobotelhodev.com.br/sertecmetalworks',
+    domainLabel: 'thiagobotelhodev.com.br/sertecmetalworks',
   },
   {
-    id: 'saas-dashboard',
-    title: 'SaaS Analytics Dashboard',
-    category: 'Web Application',
-    description: 'Dashboard SaaS para análise de dados empresariais com visualizações interativas, relatórios automatizados, sistema de notificações e exportação em múltiplos formatos.',
-    tech: ['React', 'TypeScript', 'D3.js', 'Node.js', 'MongoDB'],
-    year: '2024',
-    color: '#00d9ff',
-    gradient: 'linear-gradient(135deg, #00d9ff 0%, #0891b2 100%)',
-    mockupBg: '#001b24',
-  },
-  {
-    id: 'health-app',
-    title: 'HealthTrack Mobile App',
-    category: 'Mobile Application',
-    description: 'Aplicativo de saúde e bem-estar para iOS e Android com monitoramento de atividades físicas, controle nutricional, agendamento de consultas e integração com wearables.',
-    tech: ['React Native', 'TypeScript', 'Firebase', 'HealthKit', 'GraphQL'],
-    year: '2023',
-    color: '#34d399',
-    gradient: 'linear-gradient(135deg, #34d399 0%, #059669 100%)',
-    mockupBg: '#001c10',
-  },
-  {
-    id: 'realestate',
-    title: 'ImóvelPRO Platform',
-    category: 'Full-Stack System',
-    description: 'Sistema completo para imobiliárias com gestão de imóveis, contratos digitais, portal do cliente, assinatura eletrônica, chat integrado e relatórios financeiros.',
-    tech: ['Next.js', 'Node.js', 'PostgreSQL', 'AWS S3', 'Socket.io'],
-    year: '2023',
-    color: '#f472b6',
-    gradient: 'linear-gradient(135deg, #f472b6 0%, #be185d 100%)',
-    mockupBg: '#1c0012',
+    id: 'gabriella-portfolio',
+    title: 'Studio GÁB.E — Interiores',
+    category: 'Portfólio & Experiência Interativa',
+    description: 'Portfólio editorial e imersivo para estúdio de design de interiores com estética modernista brasileira. Conta com abertura em vídeo 4K guiada pelo scroll, transformação interativa de planta baixa para planta humanizada e conversão direta via WhatsApp.',
+    tech: ['React', 'Tailwind CSS', 'Scrollytelling', 'WhatsApp CTA'],
+    year: 'Em produção',
+    color: '#d97757',
+    gradient: 'linear-gradient(135deg, #9E472A 0%, #2c1e16 100%)',
+    mockupBg: '#241811',
+    demoUrl: 'https://thiagobotelhodev.com.br/gabriella-portfolio',
+    domainLabel: 'thiagobotelhodev.com.br/gabriella-portfolio',
   },
 ]
 
-export function Projetos({ scrollYProgress }: { scrollYProgress: MotionValue<number> }) {
+export function Projetos({ scrollYProgress: _scrollYProgress }: { scrollYProgress: MotionValue<number> }) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [direction, setDirection] = useState(0)
   const project = PROJECTS[activeIndex]
+  const sections = useScrollStore(s => s.sections)
 
   const navigate = (dir: number) => {
     setDirection(dir)
     setActiveIndex(prev => (prev + dir + PROJECTS.length) % PROJECTS.length)
   }
 
-  const { opacity: wrapperOpacity, y: wrapperY, pointerEvents: wrapperPointerEvents } = useSectionTransition('projetos')
+  const scrollToContact = () => {
+    const targetScroll = sections.find(s => s.id === 'contato')?.top ?? 0
+    const lenis = (window as unknown as { lenis?: { scrollTo: (y: number, opts: object) => void } }).lenis
+    if (lenis) {
+      lenis.scrollTo(targetScroll, {
+        duration: 0.9,
+        easing: (t: number) => 1 - Math.pow(1 - t, 4),
+      })
+    } else {
+      window.scrollTo({ top: targetScroll, behavior: 'smooth' })
+    }
+  }
+
+  const { opacity: wrapperOpacity, y: wrapperY, pointerEvents: wrapperPointerEvents, zIndex: wrapperZIndex, visibility: wrapperVisibility } = useSectionTransition('projetos')
   const [isLoaded, setIsLoaded] = useState(false)
 
   useEffect(() => {
-    if (wrapperOpacity >= 0.99 && !isLoaded) setIsLoaded(true)
-    else if (wrapperOpacity <= 0.1 && isLoaded) setIsLoaded(false)
+    if (wrapperOpacity >= 0.55 && !isLoaded) setIsLoaded(true)
+    else if (wrapperOpacity <= 0.05 && isLoaded) setIsLoaded(false)
   }, [wrapperOpacity, isLoaded])
 
-  const { ref: scrollRef, y: scrollY } = useSectionScroll(scrollYProgress, [0.68, 0.82])
+  const { ref: scrollRef, y: scrollY } = useSectionScroll('projetos')
 
   const slideVariants = {
     enter: (dir: number) => ({
@@ -97,11 +94,13 @@ export function Projetos({ scrollYProgress }: { scrollYProgress: MotionValue<num
         inset: 0,
         opacity: wrapperOpacity,
         y: wrapperY,
-        pointerEvents: wrapperPointerEvents
+        pointerEvents: wrapperPointerEvents,
+        zIndex: wrapperZIndex,
+        visibility: wrapperVisibility,
       }}
     >
       <motion.div ref={scrollRef} style={{ y: scrollY, width: '100%' }}>
-        <div className="container" style={{ pointerEvents: 'auto' }}>
+        <div className="container">
           <div className="projetos__header">
             <motion.div
               initial="hidden"
@@ -174,7 +173,14 @@ export function Projetos({ scrollYProgress }: { scrollYProgress: MotionValue<num
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 className="project-card"
               >
-                <div className="project-card__visual" style={{ background: project.mockupBg }}>
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-card__visual project-card__visual-link"
+                  style={{ background: project.mockupBg }}
+                  aria-label={`Abrir ${project.title} em nova aba`}
+                >
                   {/* Animated mockup */}
                   <div className="project-mockup">
                     <div className="mockup-browser">
@@ -184,6 +190,7 @@ export function Projetos({ scrollYProgress }: { scrollYProgress: MotionValue<num
                           <span style={{ background: '#ffbe2e' }} />
                           <span style={{ background: '#28ca42' }} />
                         </div>
+                        <span className="mockup-browser__url mono">{project.domainLabel}</span>
                       </div>
                       <div
                         className="mockup-browser__screen"
@@ -217,7 +224,7 @@ export function Projetos({ scrollYProgress }: { scrollYProgress: MotionValue<num
                     className="project-card__glow"
                     style={{ background: `radial-gradient(circle at 70% 50%, ${project.color}30, transparent 70%)` }}
                   />
-                </div>
+                </a>
 
                 <div className="project-card__info">
                   <div className="project-meta">
@@ -237,13 +244,24 @@ export function Projetos({ scrollYProgress }: { scrollYProgress: MotionValue<num
                   </div>
 
                   <div className="project-actions">
-                    <button className="btn-primary" id={`project-demo-${project.id}`}>
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                      id={`project-demo-${project.id}`}
+                    >
                       <ExternalLink size={16} />
-                      Ver Demo
-                    </button>
-                    <button className="btn-ghost" id={`project-code-${project.id}`}>
-                      <Github size={16} />
-                      Código
+                      Visitar Site
+                    </a>
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      id={`project-quote-${project.id}`}
+                      onClick={scrollToContact}
+                    >
+                      <MessageCircle size={16} />
+                      Quero um site assim
                     </button>
                   </div>
                 </div>

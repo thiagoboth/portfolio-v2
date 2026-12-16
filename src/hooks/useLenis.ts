@@ -10,17 +10,14 @@ export function useLenis() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration   : 1.2,
-      easing     : (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
+      duration       : 0.95,
+      easing         : (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel    : true,
+      wheelMultiplier: 0.78,
 
       // ── Mobile / touch ──────────────────────────────────────────────────────
-      // syncTouch: true  → Lenis stays in sync with native momentum scroll on iOS/Android.
-      // The velocity it reports via onScroll will be accurate on touch devices,
-      // which is what the scroll machine needs to detect "user stopped scrolling".
-      // (smoothTouch:true would replace native momentum entirely — feels artificial)
       syncTouch      : true,
-      touchMultiplier: 2,   // default; fine-tune if touch feels too fast or slow
+      touchMultiplier: 1.4,
     })
 
     lenisRef.current = lenis

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, MotionValue } from 'framer-motion'
-import { Globe, Smartphone, Database, Layers, BarChart, Shield } from 'lucide-react'
+import { Globe, Sparkles, Rocket, Layers } from 'lucide-react'
 import { TypewriterTextTime } from '../animations/TypewriterTextTime'
 import { useSectionScroll } from '../../hooks/useSectionScroll'
 import { useSectionTransition } from '../../hooks/useSectionTransition'
@@ -8,74 +8,58 @@ import './Servicos.css'
 
 const SERVICES = [
   {
-    id: 'web',
+    id: 'institucional',
     icon: Globe,
-    title: 'Desenvolvimento Web',
-    description: 'Sites institucionais, landing pages e sistemas web completos com as melhores tecnologias do mercado. Performance, SEO e design que converte.',
-    tags: ['React', 'Next.js', 'Node.js'],
+    title: 'Sites Institucionais',
+    description: 'Para empresas e indústrias que precisam transmitir autoridade, apresentar produtos ou serviços e gerar pedidos de orçamento.',
+    tags: ['Design Sob Medida', 'Catálogos', 'SEO'],
     color: '#7c6cf0',
   },
   {
-    id: 'app',
-    icon: Smartphone,
-    title: 'Aplicativos Mobile',
-    description: 'Apps nativos e híbridos para iOS e Android. Da concepção ao lançamento nas lojas, com UX fluida e performance otimizada.',
-    tags: ['React Native', 'iOS', 'Android'],
+    id: 'portfolio',
+    icon: Sparkles,
+    title: 'Portfólios & Marcas Pessoais',
+    description: 'Páginas autorais para arquitetos, profissionais liberais e estúdios mostrarem seu trabalho com elegância e fecharem clientes.',
+    tags: ['Identidade Visual', 'Editorial', 'Animações'],
     color: '#00d9ff',
   },
   {
-    id: 'backend',
-    icon: Database,
-    title: 'Sistemas & Back-end',
-    description: 'APIs robustas, banco de dados escaláveis e arquiteturas que crescem com seu negócio. Integração com serviços externos e automações.',
-    tags: ['Node.js', 'PostgreSQL', 'Docker'],
-    color: '#f472b6',
-  },
-  {
-    id: 'consulting',
-    icon: Layers,
-    title: 'Consultoria Tecnológica',
-    description: 'Diagnóstico completo da sua infraestrutura digital. Estratégia, escolha de tecnologias certas e roadmap de evolução para seu produto.',
-    tags: ['Estratégia', 'Arquitetura', 'Roadmap'],
+    id: 'landing',
+    icon: Rocket,
+    title: 'Landing Pages de Conversão',
+    description: 'Páginas rápidas e estratégicas pensadas para transformar visitantes em contatos reais pelo WhatsApp ou formulário.',
+    tags: ['WhatsApp CTA', 'Alta Conversão', 'Mobile-First'],
     color: '#34d399',
   },
   {
-    id: 'analytics',
-    icon: BarChart,
-    title: 'Analytics & Performance',
-    description: 'Implementação de métricas, dashboards e otimização de performance. Decisões baseadas em dados para acelerar seu crescimento.',
-    tags: ['Analytics', 'Otimização', 'KPIs'],
-    color: '#fbbf24',
-  },
-  {
-    id: 'security',
-    icon: Shield,
-    title: 'Segurança & Infraestrutura',
-    description: 'Configuração de servidores, SSL, CI/CD e boas práticas de segurança para proteger sua aplicação e dados dos usuários.',
-    tags: ['AWS', 'CI/CD', 'DevOps'],
-    color: '#e879f9',
+    id: 'interativo',
+    icon: Layers,
+    title: 'Experiências Interativas & Entrega',
+    description: 'Simuladores, vídeo e scrollytelling aliados a toda a entrega técnica: performance, domínio, SSL e publicação no ar.',
+    tags: ['Interatividade', 'Domínio & SSL', 'Deploy'],
+    color: '#f472b6',
   },
 ]
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 24 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, delay: 0.3 + i * 0.07 },
+    transition: { duration: 0.4, delay: 0.15 + i * 0.06 },
   }),
 }
 
-export function Servicos({ scrollYProgress }: { scrollYProgress: MotionValue<number> }) {
-  const { opacity: wrapperOpacity, y: wrapperY, pointerEvents: wrapperPointerEvents } = useSectionTransition('servicos')
+export function Servicos({ scrollYProgress: _scrollYProgress }: { scrollYProgress: MotionValue<number> }) {
+  const { opacity: wrapperOpacity, y: wrapperY, pointerEvents: wrapperPointerEvents, zIndex: wrapperZIndex, visibility: wrapperVisibility } = useSectionTransition('servicos')
   const [isLoaded, setIsLoaded] = useState(false)
 
   useEffect(() => {
-    if (wrapperOpacity >= 0.99 && !isLoaded) setIsLoaded(true)
-    else if (wrapperOpacity <= 0.1 && isLoaded) setIsLoaded(false)
+    if (wrapperOpacity >= 0.55 && !isLoaded) setIsLoaded(true)
+    else if (wrapperOpacity <= 0.05 && isLoaded) setIsLoaded(false)
   }, [wrapperOpacity, isLoaded])
 
-  const { ref: scrollRef, y: scrollY } = useSectionScroll(scrollYProgress, [0.43, 0.57])
+  const { ref: scrollRef, y: scrollY } = useSectionScroll('servicos')
 
   return (
     <motion.section
@@ -87,48 +71,52 @@ export function Servicos({ scrollYProgress }: { scrollYProgress: MotionValue<num
         inset: 0,
         opacity: wrapperOpacity,
         y: wrapperY,
-        pointerEvents: wrapperPointerEvents
+        pointerEvents: wrapperPointerEvents,
+        zIndex: wrapperZIndex,
+        visibility: wrapperVisibility,
       }}
     >
       <motion.div ref={scrollRef} style={{ y: scrollY, width: '100%' }}>
-        <div className="container" style={{ pointerEvents: 'auto' }}>
+        <div className="container">
           <motion.div
             initial="hidden"
             animate={isLoaded ? 'visible' : 'hidden'}
             variants={{
-              hidden: { opacity: 0, y: -20 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+              hidden: { opacity: 0, y: -16 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
             }}
             className="section-label"
           >
-            O que faço
+            Serviços Freelance
           </motion.div>
 
           <div className="servicos__header">
             <h2 className="servicos__title">
-              <TypewriterTextTime text="Serviços que" start={isLoaded} hideCursorOnDone speed={30} />
+              <TypewriterTextTime text="Sites que" start={isLoaded} hideCursorOnDone speed={20} />
               {' '}
               <motion.span
                 className="gradient-text"
                 initial={{ opacity: 0 }}
                 animate={isLoaded ? { opacity: 1 } : { opacity: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
+                transition={{ duration: 0.45, delay: 0.2 }}
               >
-                transformam
+                convertem
               </motion.span>
               <br />
-              <TypewriterTextTime text="negócios" start={isLoaded} hideCursorOnDone speed={30} />
+              <TypewriterTextTime text="em clientes reais" start={isLoaded} hideCursorOnDone speed={20} />
             </h2>
 
-            <div className="servicos__subtitle" style={{ margin: 0 }}>
-              <TypewriterTextTime
-                text="Do conceito à produção, ofereço soluções end-to-end para cada fase da sua jornada digital."
-                start={isLoaded}
-                isBlock
-                speed={15}
-                hideCursorOnDone
-              />
-            </div>
+            <motion.p
+              className="servicos__subtitle"
+              initial="hidden"
+              animate={isLoaded ? 'visible' : 'hidden'}
+              variants={{
+                hidden: { opacity: 0, y: 12 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.45, delay: 0.15 } },
+              }}
+            >
+              Crio sites profissionais sob medida — do visual à publicação — para empresas e profissionais se destacarem online.
+            </motion.p>
           </div>
 
           <div className="servicos__grid">
@@ -171,7 +159,7 @@ function ServiceCard({ service }: { service: typeof SERVICES[0] }) {
       <div className="service-card__spotlight" />
 
       <div className="service-card__icon-wrap">
-        <Icon size={24} />
+        <Icon size={22} />
       </div>
 
       <h3 className="service-card__title">{service.title}</h3>

@@ -119,60 +119,42 @@
 /* Text side */
 .sobre__heading {
   font-size: clamp(2rem, 4vw, 3rem);
-  margin-bottom: 28px;
+  margin-bottom: 20px;
   line-height: 1.1;
 }
 
-.sobre__bio-wrap {
-  min-height: 160px;
-  margin-bottom: 36px;
-}
-
 .sobre__bio {
-  font-size: 0.95rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.75;
   color: var(--text-secondary);
+  margin-bottom: 28px;
+  max-width: 580px;
 }
 
-/* Skills */
-.sobre__skills {
-  display: flex;
-  flex-direction: column;
+/* Value Pillars */
+.sobre__pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 14px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
-.skill-bar__header {
-  display: flex;
-  justify-content: space-between;
+.pillar-card {
+  padding: 18px 16px;
+}
+
+.pillar-card__title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
   margin-bottom: 6px;
 }
 
-.skill-bar__label {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.skill-bar__value {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--accent-purple);
-}
-
-.skill-bar__track {
-  height: 4px;
-  background: var(--border);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.skill-bar__fill {
-  height: 100%;
-  background: var(--accent-gradient);
-  border-radius: 2px;
-  transform-origin: left;
-  transform: scaleX(0);
+.pillar-card__desc {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
 }
 
 /* Tags */
@@ -280,6 +262,12 @@
 
   .sobre__tags {
     gap: 6px;
+  }
+
+  .sobre__pillars {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
   }
 
   .sobre__heading {

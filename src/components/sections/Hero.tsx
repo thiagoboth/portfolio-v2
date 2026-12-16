@@ -5,6 +5,7 @@ import { TypewriterTextScroll } from '../animations/ScrollTypewriter'
 import { FigmaSelectableBlock } from '../ui/FigmaSelectableBlock'
 import { useSectionScroll } from '../../hooks/useSectionScroll'
 import { useSectionTransition } from '../../hooks/useSectionTransition'
+import { useScrollStore } from '../../store/scrollStore'
 import './Hero.css'
 
 const TYPED_WORDS = ['Desenvolvedor', 'Analista', 'Designer']
@@ -68,7 +69,21 @@ export function Hero({ scrollYProgress }: { scrollYProgress: MotionValue<number>
   const socialsGroupRef = useRef<HTMLDivElement>(null)
 
   // ── Wrapper transition (controlled by scrollStore) ────────
-  const { opacity: wrapperOpacity, y: wrapperY, pointerEvents: wrapperPointerEvents } = useSectionTransition('hero')
+  const { opacity: wrapperOpacity, y: wrapperY, pointerEvents: wrapperPointerEvents, zIndex: wrapperZIndex, visibility: wrapperVisibility } = useSectionTransition('hero')
+
+  const scrollToSection = useCallback((sectionId: string) => {
+    const targetSection = useScrollStore.getState().sections.find(s => s.id === sectionId)
+    const targetScroll = targetSection ? targetSection.top : 0
+    const lenis = (window as unknown as { lenis?: { scrollTo: (y: number, opts: object) => void } }).lenis
+    if (lenis) {
+      lenis.scrollTo(targetScroll, {
+        duration: 0.9,
+        easing: (t: number) => 1 - Math.pow(1 - t, 4),
+      })
+    } else {
+      window.scrollTo({ top: targetScroll, behavior: 'smooth' })
+    }
+  }, [])
 
   // ── Internal animations (still driven by scrollYProgress) ─
   const ctaOpacity = useTransform(scrollYProgress, [0, 0.1, 0.18], [1, 1, 0])
@@ -76,7 +91,7 @@ export function Hero({ scrollYProgress }: { scrollYProgress: MotionValue<number>
   const exitX = useTransform(scrollYProgress, [0, 0.2], [0, 80])
 
   // Hook for internal scrolling
-  const { ref: scrollRef, y: scrollY } = useSectionScroll(scrollYProgress, [0, 0.1])
+  const { ref: scrollRef, y: scrollY } = useSectionScroll('hero')
 
   // ── FigmaSelectableBlock states ───────────────────────────
   const [ctaVisible, setCtaVisible] = useState(true)
@@ -312,10 +327,12 @@ export function Hero({ scrollYProgress }: { scrollYProgress: MotionValue<number>
           opacity: wrapperOpacity,
           y: wrapperY,
           pointerEvents: wrapperPointerEvents,
+          zIndex: wrapperZIndex,
+          visibility: wrapperVisibility,
         }}
       >
-        <motion.div ref={scrollRef} style={{ y: scrollY, width: '100%', pointerEvents: 'none' }}>
-          <div className="hero__content container" style={{ pointerEvents: 'auto' }}>
+        <motion.div ref={scrollRef} style={{ y: scrollY, width: '100%' }}>
+          <div className="hero__content container">
 
             {/* Tagline — deleta no scroll */}
             <motion.div
@@ -402,14 +419,14 @@ export function Hero({ scrollYProgress }: { scrollYProgress: MotionValue<number>
                   <button
                     className="btn-primary"
                     id="hero-cta-projetos"
-                    onClick={() => document.getElementById('projetos')?.scrollIntoView({ behavior: 'smooth' })}
+                    onClick={() => scrollToSection('projetos')}
                   >
                     Ver Projetos
                   </button>
                   <button
                     className="btn-ghost"
                     id="hero-cta-contato"
-                    onClick={() => document.getElementById('contato')?.scrollIntoView({ behavior: 'smooth' })}
+                    onClick={() => scrollToSection('contato')}
                   >
                     Entre em Contato
                   </button>

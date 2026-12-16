@@ -15,7 +15,7 @@ interface FormData {
 
 const FIELD_ORDER = ['name', 'email', 'subject', 'message'] as const
 
-export function Contato({ scrollYProgress }: { scrollYProgress: MotionValue<number> }) {
+export function Contato({ scrollYProgress: _scrollYProgress }: { scrollYProgress: MotionValue<number> }) {
   const formRef = useRef<HTMLFormElement>(null)
   const [formData, setFormData] = useState<FormData>({ name: '', email: '', subject: '', message: '' })
   const [focused, setFocused] = useState<string | null>(null)
@@ -58,15 +58,15 @@ export function Contato({ scrollYProgress }: { scrollYProgress: MotionValue<numb
     },
   ]
 
-  const { opacity: wrapperOpacity, y: wrapperY, pointerEvents: wrapperPointerEvents } = useSectionTransition('contato')
+  const { opacity: wrapperOpacity, y: wrapperY, pointerEvents: wrapperPointerEvents, zIndex: wrapperZIndex, visibility: wrapperVisibility } = useSectionTransition('contato')
   const [isLoaded, setIsLoaded] = useState(false)
 
   useEffect(() => {
-    if (wrapperOpacity >= 0.99 && !isLoaded) setIsLoaded(true)
-    else if (wrapperOpacity <= 0.1 && isLoaded) setIsLoaded(false)
+    if (wrapperOpacity >= 0.55 && !isLoaded) setIsLoaded(true)
+    else if (wrapperOpacity <= 0.05 && isLoaded) setIsLoaded(false)
   }, [wrapperOpacity, isLoaded])
 
-  const { ref: scrollRef, y: scrollY } = useSectionScroll(scrollYProgress, [0.93, 1.0])
+  const { ref: scrollRef, y: scrollY } = useSectionScroll('contato')
 
   return (
     <motion.section
@@ -78,7 +78,9 @@ export function Contato({ scrollYProgress }: { scrollYProgress: MotionValue<numb
         inset: 0,
         opacity: wrapperOpacity,
         y: wrapperY,
-        pointerEvents: wrapperPointerEvents
+        pointerEvents: wrapperPointerEvents,
+        zIndex: wrapperZIndex,
+        visibility: wrapperVisibility,
       }}
     >
       {/* Animated background mesh */}
@@ -89,7 +91,7 @@ export function Contato({ scrollYProgress }: { scrollYProgress: MotionValue<numb
       </div>
 
       <motion.div ref={scrollRef} style={{ y: scrollY, width: '100%' }}>
-        <div className="container" style={{ pointerEvents: 'auto' }}>
+        <div className="container">
           <div>
             <motion.div
               initial="hidden"
@@ -104,27 +106,29 @@ export function Contato({ scrollYProgress }: { scrollYProgress: MotionValue<numb
             </motion.div>
 
             <h2 className="contato__title">
-              <TypewriterTextTime text="Pronto para transformar" start={isLoaded} hideCursorOnDone speed={25} />
+              <TypewriterTextTime text="Pronto para transformar" start={isLoaded} hideCursorOnDone speed={20} />
               <br />
               <motion.span
                 className="gradient-text"
                 initial={{ opacity: 0 }}
                 animate={isLoaded ? { opacity: 1 } : { opacity: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
+                transition={{ duration: 0.45, delay: 0.2 }}
               >
                 sua ideia em realidade?
               </motion.span>
             </h2>
 
-            <div className="contato__subtitle" style={{ margin: 0 }}>
-              <TypewriterTextTime
-                text="Entre em contato e descubra como posso ajudar seu projeto a decolar. Respondo em até 24 horas."
-                start={isLoaded}
-                isBlock
-                speed={15}
-                hideCursorOnDone
-              />
-            </div>
+            <motion.p
+              className="contato__subtitle"
+              initial="hidden"
+              animate={isLoaded ? 'visible' : 'hidden'}
+              variants={{
+                hidden: { opacity: 0, y: 12 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.45, delay: 0.15 } },
+              }}
+            >
+              Me conte sobre o seu projeto pelo WhatsApp ou formulário abaixo. Respondo em até 24 horas.
+            </motion.p>
 
             <div className="contato__grid">
               {/* Contact Info */}
@@ -267,7 +271,14 @@ export function Contato({ scrollYProgress }: { scrollYProgress: MotionValue<numb
               <span className="footer__back">
                 <button
                   className="footer__top-btn"
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                  onClick={() => {
+                    const lenis = (window as unknown as { lenis?: { scrollTo: (y: number, opts: object) => void } }).lenis
+                    if (lenis) {
+                      lenis.scrollTo(0, { duration: 1.0, easing: (t: number) => 1 - Math.pow(1 - t, 4) })
+                    } else {
+                      window.scrollTo({ top: 0, behavior: 'smooth' })
+                    }
+                  }}
                   id="back-to-top"
                 >
                   ↑ Voltar ao topo
