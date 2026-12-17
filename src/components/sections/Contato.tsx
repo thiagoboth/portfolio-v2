@@ -168,7 +168,7 @@ export function Contato() {
             </div>
 
             <div className="site-footer__col">
-              <h4 className="site-footer__heading">Navegação</h4>
+              <h3 className="site-footer__heading">Navegação</h3>
               <ul className="site-footer__list">
                 <li><a href="#hero">Início</a></li>
                 <li><a href="#projetos">Projetos</a></li>
@@ -179,7 +179,7 @@ export function Contato() {
             </div>
 
             <div className="site-footer__col">
-              <h4 className="site-footer__heading">Projetos no ar</h4>
+              <h3 className="site-footer__heading">Projetos no ar</h3>
               <ul className="site-footer__list">
                 <li>
                   <a
@@ -203,7 +203,7 @@ export function Contato() {
             </div>
 
             <div className="site-footer__col">
-              <h4 className="site-footer__heading">Contato direto</h4>
+              <h3 className="site-footer__heading">Contato direto</h3>
               <ul className="site-footer__list">
                 <li>
                   <a

@@ -10,10 +10,6 @@
       name="description"
       content="Desenvolvedor web freelancer com 8+ anos de experiência. Crio sites institucionais, portfólios e landing pages sob medida que geram contatos reais."
     />
-    <meta
-      name="keywords"
-      content="criação de sites, desenvolvedor web freelancer, sites sob medida, site institucional, landing page de alta conversão, portfólio profissional, Thiago Botelho"
-    />
     <meta name="author" content="Thiago Botelho" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://thiagobotelhodev.com.br/" />
@@ -21,7 +17,9 @@
     <!-- Theme & Icons -->
     <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Open Graph (WhatsApp, LinkedIn, Facebook) -->
@@ -81,7 +79,33 @@
             "url": "https://thiagobotelhodev.com.br/",
             "name": "Thiago Botelho | Criação de Sites Sob Medida",
             "description": "Portfólio de Thiago Botelho, desenvolvedor web freelancer especializado em sites institucionais, portfólios e landing pages de alta conversão.",
-            "inLanguage": "pt-BR"
+            "inLanguage": "pt-BR",
+            "publisher": { "@id": "https://thiagobotelhodev.com.br/#person" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://thiagobotelhodev.com.br/#webpage",
+            "url": "https://thiagobotelhodev.com.br/",
+            "name": "Criação de Sites Sob Medida | Thiago Botelho",
+            "inLanguage": "pt-BR",
+            "isPartOf": { "@id": "https://thiagobotelhodev.com.br/#website" },
+            "about": { "@id": "https://thiagobotelhodev.com.br/#service" },
+            "primaryImageOfPage": "https://thiagobotelhodev.com.br/og-image.jpg",
+            "mainEntity": { "@id": "https://thiagobotelhodev.com.br/#person" },
+            "hasPart": [
+              {
+                "@type": "CreativeWork",
+                "name": "SER TEC Metal Works: Site Institucional & Catálogo B2B",
+                "url": "https://thiagobotelhodev.com.br/sertecmetalworks/",
+                "creator": { "@id": "https://thiagobotelhodev.com.br/#person" }
+              },
+              {
+                "@type": "CreativeWork",
+                "name": "Studio GÁB.E: Portfólio & Experiência Interativa",
+                "url": "https://thiagobotelhodev.com.br/gabriella-portfolio/",
+                "creator": { "@id": "https://thiagobotelhodev.com.br/#person" }
+              }
+            ]
           },
           {
             "@type": "Person",
@@ -89,7 +113,7 @@
             "name": "Thiago Botelho",
             "url": "https://thiagobotelhodev.com.br/",
             "jobTitle": "Desenvolvedor Web Freelancer",
-            "email": "mailto:thiagobotelho.dev@gmail.com",
+            "email": "thiagobotelho.dev@gmail.com",
             "telephone": "+55-17-99611-1461",
             "sameAs": [
               "https://www.linkedin.com/in/thiago-botelho-6a255b205/",
@@ -111,6 +135,7 @@
             "name": "Thiago Botelho Desenvolvimento Web",
             "url": "https://thiagobotelhodev.com.br/",
             "image": "https://thiagobotelhodev.com.br/og-image.jpg",
+            "logo": "https://thiagobotelhodev.com.br/icon-512.png",
             "telephone": "+55-17-99611-1461",
             "email": "thiagobotelho.dev@gmail.com",
             "areaServed": {
@@ -161,19 +186,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <main style="max-width: 720px; margin: 40px auto; padding: 0 20px; font-family: system-ui, sans-serif;">
-        <h1>Thiago Botelho | Sites sob medida que transformam visitantes em clientes</h1>
-        <p>Desenvolvo sites institucionais, portfólios e landing pages de alta conversão, do design à publicação no ar.</p>
-        <h2>Projetos em produção</h2>
-        <ul>
-          <li><a href="https://thiagobotelhodev.com.br/sertecmetalworks">SER TEC Metal Works (Site Institucional &amp; Catálogo B2B)</a></li>
-          <li><a href="https://thiagobotelhodev.com.br/gabriella-portfolio">Studio GÁB.E (Portfólio &amp; Experiência Interativa)</a></li>
-        </ul>
-        <h2>Contato</h2>
-        <p>WhatsApp: <a href="https://wa.me/5517996111461">+55 (17) 99611-1461</a> | E-mail: <a href="mailto:thiagobotelho.dev@gmail.com">thiagobotelho.dev@gmail.com</a></p>
-      </main>
-    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

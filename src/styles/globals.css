@@ -18,6 +18,9 @@
 
   --accent: #3b82f6;
   --accent-hover: #2563eb;
+  --accent-solid: #2563eb;
+  --accent-solid-hover: #1d4ed8;
+  --accent-text: #60a5fa;
   --accent-soft: rgba(59, 130, 246, 0.12);
   --accent-border: rgba(59, 130, 246, 0.35);
   --emerald: #10b981;
@@ -25,7 +28,7 @@
 
   --text-primary: #f4f7fb;
   --text-secondary: #9aa8bf;
-  --text-muted: #64748b;
+  --text-muted: #8492a6;
 
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
@@ -58,6 +61,9 @@
 
   --accent: #2563eb;
   --accent-hover: #1d4ed8;
+  --accent-solid: #2563eb;
+  --accent-solid-hover: #1d4ed8;
+  --accent-text: #2563eb;
   --accent-soft: rgba(37, 99, 235, 0.08);
   --accent-border: rgba(37, 99, 235, 0.3);
   --emerald: #059669;
@@ -65,7 +71,7 @@
 
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-muted: #5b6b80;
 
   --border: rgba(15, 23, 42, 0.09);
   --border-strong: rgba(15, 23, 42, 0.18);
@@ -193,13 +199,13 @@ button, input, textarea, select {
 }
 
 .btn--primary {
-  background: var(--accent);
+  background: var(--accent-solid);
   color: #ffffff;
   box-shadow: 0 6px 20px rgba(59, 130, 246, 0.25);
 }
 
 .btn--primary:hover {
-  background: var(--accent-hover);
+  background: var(--accent-solid-hover);
   transform: translateY(-1px);
   box-shadow: 0 10px 26px rgba(59, 130, 246, 0.34);
 }

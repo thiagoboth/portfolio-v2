@@ -85,7 +85,6 @@ export function Projetos() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`case-preview case-preview--${project.theme}`}
-                aria-label={`Abrir ${project.name} em nova aba`}
               >
                 <div className="case-preview__bar">
                   <div className="case-preview__dots" aria-hidden="true">

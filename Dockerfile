@@ -30,6 +30,7 @@ server {
   add_header X-Content-Type-Options "nosniff" always;
   add_header Referrer-Policy "strict-origin-when-cross-origin" always;
   add_header X-Frame-Options "SAMEORIGIN" always;
+  add_header Strict-Transport-Security "max-age=31536000" always;
 
   location /assets/ {
     expires 1y;
@@ -37,7 +38,14 @@ server {
     try_files $uri =404;
   }
 
-  location ~* \.(?:svg|png|jpg|jpeg|webp|ico|webmanifest)$ {
+  location = /site.webmanifest {
+    types { }
+    default_type application/manifest+json;
+    expires 7d;
+    add_header Cache-Control "public";
+  }
+
+  location ~* \.(?:svg|png|jpg|jpeg|webp|ico)$ {
     expires 30d;
     add_header Cache-Control "public";
     try_files $uri =404;
@@ -51,6 +59,7 @@ server {
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Strict-Transport-Security "max-age=31536000" always;
   }
 
   location = /index.html {
@@ -58,6 +67,7 @@ server {
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
     add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Strict-Transport-Security "max-age=31536000" always;
   }
 
   location / {
