@@ -43,8 +43,25 @@ server {
     try_files $uri =404;
   }
 
+  error_page 404 /404.html;
+
+  location = /404.html {
+    internal;
+    add_header Cache-Control "no-cache";
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+  }
+
+  location = /index.html {
+    add_header Cache-Control "no-cache";
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+  }
+
   location / {
-    try_files $uri $uri/ /index.html;
+    try_files $uri $uri/ =404;
   }
 }
 EOF

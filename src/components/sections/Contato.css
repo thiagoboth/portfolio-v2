@@ -50,7 +50,7 @@
 
 .channel-card__label {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
   margin-bottom: 2px;
 }
@@ -207,7 +207,7 @@
 
 .site-footer__heading {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -245,7 +245,7 @@
 }
 
 .site-footer__copy {
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
 }
 

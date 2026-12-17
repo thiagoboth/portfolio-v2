@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { ArrowDownRight, MessageCircle, CheckCircle2 } from 'lucide-react'
 import './Hero.css'
 
@@ -17,12 +16,7 @@ export function Hero() {
       <div className="hero__grid-bg" aria-hidden="true" />
 
       <div className="container hero__container">
-        <motion.div
-          className="hero__content"
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <div className="hero__content">
           <div className="hero__status">
             <span className="hero__status-dot" />
             <span>Disponível para projetos freelance</span>
@@ -60,21 +54,16 @@ export function Hero() {
             <CheckCircle2 size={15} />
             <span>Primeira conversa sem compromisso · resposta em até 24h</span>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="hero__proof"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-        >
+        <div className="hero__proof">
           {PROOF_ITEMS.map(item => (
             <div key={item.value} className="hero__proof-item">
               <strong className="hero__proof-value">{item.value}</strong>
               <span className="hero__proof-label">{item.label}</span>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

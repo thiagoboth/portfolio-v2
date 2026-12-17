@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { ExternalLink, ArrowUpRight, Check } from 'lucide-react'
 import './Projetos.css'
 
@@ -76,13 +75,9 @@ export function Projetos() {
 
         <div className="projects-list">
           {PROJECTS.map((project, i) => (
-            <motion.article
+            <article
               key={project.id}
               className={`case-card ${i % 2 === 1 ? 'case-card--reverse' : ''}`}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
               {/* Clickable stylized preview */}
               <a
@@ -161,7 +156,7 @@ export function Projetos() {
                   </a>
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

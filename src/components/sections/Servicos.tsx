@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { Globe, Sparkles, Rocket, Layers } from 'lucide-react'
 import './Servicos.css'
 
@@ -51,17 +50,13 @@ export function Servicos() {
         </div>
 
         <div className="services-grid">
-          {SERVICES.map((service, i) => {
+          {SERVICES.map((service) => {
             const Icon = service.icon
             return (
-              <motion.div
+              <div
                 key={service.id}
                 className="service-card"
                 id={`service-card-${service.id}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
               >
                 <div className="service-card__icon">
                   <Icon size={21} />
@@ -71,7 +66,7 @@ export function Servicos() {
                 <p className="service-card__ideal">
                   <span>Ideal para:</span> {service.idealFor}
                 </p>
-              </motion.div>
+              </div>
             )
           })}
         </div>

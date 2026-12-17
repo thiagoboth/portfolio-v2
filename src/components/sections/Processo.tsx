@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import './Processo.css'
 
 const STEPS = [
@@ -36,19 +35,15 @@ export function Processo() {
         </div>
 
         <div className="process-grid">
-          {STEPS.map((step, i) => (
-            <motion.div
+          {STEPS.map((step) => (
+            <div
               key={step.number}
               className="process-card"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
             >
               <span className="process-card__num mono">{step.number}</span>
               <h3 className="process-card__title">{step.title}</h3>
               <p className="process-card__desc">{step.description}</p>
-            </motion.div>
+            </div>
           ))}
         </div>
 
