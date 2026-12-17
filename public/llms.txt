@@ -1,0 +1,20 @@
+# Thiago Botelho | Desenvolvimento Web & Sites Sob Medida
+
+> Portfólio oficial de Thiago Botelho, desenvolvedor web freelancer com mais de 8 anos de experiência na criação de sites institucionais, portfólios pessoais e landing pages de alta conversão para empresas e profissionais no Brasil.
+
+## Serviços
+- **Sites Institucionais & B2B**: Sites sob medida para empresas, indústrias e negócios locais que precisam transmitir autoridade, apresentar produtos ou serviços e gerar pedidos de orçamento.
+- **Portfólios & Marcas Pessoais**: Páginas autorais com identidade visual própria para arquitetos, designers, fotógrafos e estúdios criativos.
+- **Landing Pages de Conversão**: Páginas rápidas e mobile-first pensadas para gerar contatos reais pelo WhatsApp ou formulário de orçamento.
+- **Experiências Interativas & Entrega Completa**: Simuladores, catálogos visuais, vídeo, animações sob medida, domínio, SSL, SEO técnico e publicação no ar.
+
+## Projetos Publicados
+- [SER TEC Metal Works](https://thiagobotelhodev.com.br/sertecmetalworks): Site institucional e catálogo B2B para fabricante de arquivos deslizantes, com simulador interativo de economia de espaço, 6 modelos técnicos, vídeo em operação e formulário de orçamento.
+- [Studio GÁB.E](https://thiagobotelhodev.com.br/gabriella-portfolio): Portfólio interativo para estúdio de design de interiores com abertura em vídeo 4K guiada pelo scroll, transformação de planta baixa para planta humanizada e conversão direta pelo WhatsApp.
+
+## Contato
+- Site: https://thiagobotelhodev.com.br/
+- WhatsApp: https://wa.me/5517996111461
+- E-mail: thiagobotelho.dev@gmail.com
+- LinkedIn: https://www.linkedin.com/in/thiago-botelho-6a255b205/
+- GitHub: https://github.com/thiagoboth
